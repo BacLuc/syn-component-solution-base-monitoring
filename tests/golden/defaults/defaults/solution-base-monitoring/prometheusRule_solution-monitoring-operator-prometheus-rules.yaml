@@ -20,10 +20,11 @@ spec:
           expr: |
             (((
               kube_deployment_spec_replicas{job="kube-state-metrics"}
-              and on(namespace) kube_namespace_labels{label_vshn_net_solution_monitoring="defaults"}
                 >
               kube_deployment_status_replicas_available{job="kube-state-metrics"}
-            ) and (
+            ) 
+              and on (namespace) kube_namespace_labels{label_vshn_net_solution_monitoring="defaults"}
+              and (
               changes(kube_deployment_status_replicas_updated{job="kube-state-metrics"}[5m])
                 ==
               0
